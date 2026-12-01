@@ -32,6 +32,7 @@ const getMostRated = require("../controllers/data/getMostRated")
 const getMostviewed = require("../controllers/data/getMostViewed")
 const getPosterTitle = require("../controllers/data/getPosterTItle")
 const posterOverVIew = require("../controllers/posterOverView")
+const posterPresenceApi = require("../controllers/posterPresenceApi")
 const recordingsPage = require("../controllers/recordingsPage")
 const createRoomButton = require("../controllers/external/createRoom")
 const deleteMeeting = require("../controllers/asfi_meet_v9/deleteMeeting")
@@ -95,6 +96,8 @@ router.get("/meetings", loggedIn, dashboard);
 
 router.get("/recordings", loggedIn, recordingsPage);
 router.get("/posteroverview", loggedIn, posterOverVIew); 
+// Live "logged in / viewing posters" counts for the admin dashboard
+router.get("/admin/posters/presence", loggedIn, posterPresenceApi)
 router.get("/manageposters", loggedIn, managepostersPage)
 router.post("/manageposters/delete", writeLimiter, loggedIn, deletePosterAction)
 router.post("/manageposters/assign-meeting", writeLimiter, loggedIn, assignPosterMeetingAction)

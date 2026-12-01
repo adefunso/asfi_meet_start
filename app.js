@@ -7,6 +7,7 @@ const cookie = require("cookie-parser");
 const bodyParser = require("body-parser");
 
 const { logError, logWarn, logInfo, installConsoleErrorCapture } = require("./utils/logger");
+const { closeDatabase } = require("./routes/dbPromise.config");
 const { getAllowedOrigins, createOriginGuard } = require("./middlewares/originGuard");
 const { globalLimiter } = require("./middlewares/rateLimit");
 
@@ -117,6 +118,30 @@ server.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
 
+// Graceful shutdown on SIGTERM/SIGINT: stop accepting connections, finish
+// in-flight responses, then close the pool so MySQL frees them immediately
+// instead of waiting for the server-side timeout.
+let shuttingDown = false;
+function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  logInfo(`${signal} received - shutting down gracefully`);
+
+  const forcedExit = setTimeout(() => {
+    logWarn("Shutdown timed out - exiting");
+    process.exit(1);
+  }, 10000);
+  if (forcedExit.unref) forcedExit.unref();
+
+  server.close(() => {
+    closeDatabase()
+      .catch((error) => logError("Error closing the database pool", error))
+      .finally(() => process.exit(0));
+  });
+}
+
+["SIGTERM", "SIGINT"].forEach((signal) => process.on(signal, () => shutdown(signal)));
+
 // A rejected promise used to bring the whole server down. Log it and keep serving.
 process.on("unhandledRejection", (reason) => {
   logError("Unhandled promise rejection", reason);
@@ -130,5 +155,9 @@ process.on("uncaughtException", (error) => {
   const forcedExit = setTimeout(() => process.exit(1), 5000);
   if (forcedExit.unref) forcedExit.unref();
 
-  server.close(() => process.exit(1));
+  server.close(() => {
+    closeDatabase()
+      .catch(() => {})
+      .finally(() => process.exit(1));
+  });
 });

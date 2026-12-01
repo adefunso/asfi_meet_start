@@ -42,6 +42,9 @@ const posterOverVIew = async (req, res) => {
             selectedMeetingName: selectedMeeting ? selectedMeeting.name : "",
             loadError,
             postersBase: postersBaseUrl(),
+            // The poster app is a different domain, so its links need the token
+            // in the URL for the visitor to stay signed in there
+            posterToken: req.cookies.posterUser || "",
             boardLimit: BOARD_LIMIT
         })
     } catch (error) {

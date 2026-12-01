@@ -49,10 +49,16 @@ if (form) {
             return;
         }
 
+        const redirectField = document.getElementById("redirect");
+        let redirect = redirectField ? redirectField.value : "";
+        if (!redirect) {
+            redirect = new URLSearchParams(window.location.search).get("redirect") || "";
+        }
         const login = {
             user: document.getElementById("user").value,
             pass: document.getElementById("pass").value,
-            turnstile_token: turnstileToken
+            turnstile_token: turnstileToken,
+            redirect: redirect
         };
 
         fetch("/api/login", {
@@ -78,7 +84,9 @@ if (form) {
                         message: data.success,
                         position: "topCenter"
                     });
-                    window.location.reload();
+                    // The posterUser cookie carries the session; the token stays
+                    // out of the URL
+                    window.location.href = data.redirect || "/dashboard";
                 }
             })
             .catch(() => {

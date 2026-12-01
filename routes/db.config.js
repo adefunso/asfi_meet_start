@@ -1,56 +1,69 @@
 const { config } = require('dotenv');
-const mysql = require('mysql2');
 const { logError, logInfo } = require('../utils/logger');
 
 config();
 
-// A pool is used instead of a single connection: an idle connection that the
-// server closes used to leave every later query throwing
-// "Can't add new command when connection is in closed state".
-const db = mysql.createPool({
-    host: process.env.DATA_HOST,
-    user: process.env.DATA_USER,
-    password: process.env.DATA_PASSWORD,
-    database: process.env.DATA_MAIN_NAME,
-    waitForConnections: true,
-    connectionLimit: Number(process.env.DATA_CONNECTION_LIMIT) || 10,
-    queueLimit: 0,
-    enableKeepAlive: true,
-    keepAliveInitialDelay: 10000
-});
+// There used to be a second pool here (mysql2 callback API). It doubled the
+// number of connections this process opened to the same database, so this file
+// now re-exports the single pool from dbPromise.config for its callback-style
+// callers.
+const dbPromise = require('./dbPromise.config');
 
-// An idle-connection error must be logged, never left unhandled (which crashes)
-db.on("error", (error) => {
-    logError("MySQL pool error", error);
-});
+function query(sql, params, callback) {
+    if (typeof params === "function") {
+        callback = params;
+        params = undefined;
+    }
 
-function connectToDatabase() {
-    db.getConnection((err, connection) => {
-        if (err) {
-            logError("Error connecting to the database", err);
-            return err;
+    const promise = params === undefined ? dbPromise.query(sql) : dbPromise.query(sql, params);
+
+    if (typeof callback !== "function") return promise;
+
+    promise.then(
+        ([results, fields]) => {
+            try {
+                callback(null, results, fields);
+            } catch (callbackError) {
+                logError("Error in query callback", callbackError);
+            }
+        },
+        (error) => {
+            logError("Error executing query", error);
+            callback(error, null);
         }
+    );
+}
 
-        connection.release();
-        logInfo("Connected to the database (pool).");
+const db = {
+    query,
+    on: (...args) => dbPromise.on(...args)
+};
+
+async function connectToDatabase() {
+    try {
+        await dbPromise.withConnection(async () => {
+            logInfo("Connected to the database (pool).");
+        });
         return null;
-    });
+    } catch (error) {
+        logError("Error connecting to the database", error);
+        return error;
+    }
 }
 
 connectToDatabase();
 
-function executeQuery(query, params, callback) {
-    db.query(query, params, (err, results) => {
-        if (err) {
-            logError("Error executing query", err);
-            return callback(err, null);
-        }
-        callback(null, results);
-    });
+function executeQuery(sql, params, callback) {
+    return db.query(sql, params, callback);
+}
+
+async function closeDatabase() {
+    await dbPromise.closeDatabase();
 }
 
 module.exports = {
     db,
     connectToDatabase,
-    executeQuery
+    executeQuery,
+    closeDatabase
 };

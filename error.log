@@ -4430,3 +4430,111 @@ Error: Could not create the poster
     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
     at async processPoster (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/bulkPosterUploadAction.js:147:20)
     at async bulkPosterUploadAction (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/bulkPosterUploadAction.js:232:20)
+[2026-11-26T10:39:45.020Z] ERROR Could not validate login for undefined undefined
+Error: Login validation failed with status undefined
+    at validateSession (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/utils/validateSession.js:21:19)
+    at async loggedIn (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/loggedIn.js:26:22)
+    at async /home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/.tmp_token_check.js:33:3
+[2026-11-26T10:40:11.923Z] WARN Login rejected for undefined undefined: invalid token
+[2026-11-26T18:03:49.703Z] WARN Login rejected for GET /manageposters: [object Object]
+[2026-11-30T12:47:13.764Z] ERROR Error connecting to the database
+Error: connect ETIMEDOUT
+    at PoolConnection._handleTimeoutError (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/mysql2/lib/base/connection.js:293:17)
+    at listOnTimeout (node:internal/timers:569:17)
+    at process.processTimers (node:internal/timers:512:7)
+[2026-11-30T13:01:36.148Z] ERROR Error executing query
+Error: Table 'asfischolar_scholar.channels' doesn't exist
+    at dbPromise.<computed> [as query] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/dbPromise.config.js:40:24)
+    at Object.query (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/db.config.js:18:54)
+    at channels (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/channels.js:6:7)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at /home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:346:12)
+    at next (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:280:10)
+[2026-11-30T13:01:36.320Z] ERROR Error executing query
+Error: Table 'asfischolar_scholar.channels' doesn't exist
+    at dbPromise.<computed> [as query] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/dbPromise.config.js:40:24)
+    at Object.query (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/db.config.js:18:77)
+    at /home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/findChannel.js:7:8
+    at new Promise (<anonymous>)
+    at findChannelByPassphrase (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/findChannel.js:6:10)
+    at meetingLinks (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/meetingLinks.js:6:30)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+[2026-11-30T13:01:36.464Z] ERROR Error executing query
+Error: Table 'asfischolar_scholar.posterdecks' doesn't exist
+    at dbPromise.<computed> [as query] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/dbPromise.config.js:40:24)
+    at Object.query (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/db.config.js:18:77)
+    at getPosterTitle (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/getPosterTItle.js:6:12)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at /home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:284:15
+    at param (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:365:14)
+    at param (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:376:14)
+[2026-11-30T13:01:36.466Z] ERROR Unhandled promise rejection
+Error: Table 'asfischolar_scholar.posterdecks' doesn't exist
+    at dbPromise.<computed> [as query] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/dbPromise.config.js:40:24)
+    at Object.query (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/db.config.js:18:77)
+    at getPosterTitle (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/getPosterTItle.js:6:12)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at /home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:284:15
+    at param (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:365:14)
+    at param (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:376:14)
+[2026-11-30T13:02:43.061Z] ERROR Error executing query
+Error: Table 'asfischolar_scholar.channels' doesn't exist
+    at dbPromise.<computed> [as query] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/dbPromise.config.js:40:24)
+    at Object.query (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/db.config.js:18:54)
+    at channels (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/channels.js:6:7)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at /home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:346:12)
+    at next (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:280:10)
+[2026-11-30T13:02:43.272Z] ERROR Error executing query
+Error: Table 'asfischolar_scholar.posterdecks' doesn't exist
+    at dbPromise.<computed> [as query] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/dbPromise.config.js:40:24)
+    at Object.query (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/db.config.js:18:77)
+    at getPosterTitle (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/getPosterTItle.js:6:12)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at /home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:284:15
+    at param (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:365:14)
+    at param (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:376:14)
+[2026-11-30T13:02:43.275Z] ERROR Unhandled promise rejection
+Error: Table 'asfischolar_scholar.posterdecks' doesn't exist
+    at dbPromise.<computed> [as query] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/dbPromise.config.js:40:24)
+    at Object.query (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/db.config.js:18:77)
+    at getPosterTitle (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/getPosterTItle.js:6:12)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at /home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:284:15
+    at param (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:365:14)
+    at param (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/index.js:376:14)
+[2026-11-30T13:02:55.361Z] ERROR Error executing query
+Error: Table 'asfischolar_scholar.channels' doesn't exist
+    at dbPromise.<computed> [as query] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/dbPromise.config.js:40:24)
+    at Object.query (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/routes/db.config.js:18:77)
+    at /home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/findChannel.js:7:8
+    at new Promise (<anonymous>)
+    at findChannelByPassphrase (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/findChannel.js:6:10)
+    at meetingLinks (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/controllers/data/meetingLinks.js:6:30)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/owen/Documents/GitHub/ASFISCHOLAR/asfi_meet_start/node_modules/express/lib/router/layer.js:95:5)

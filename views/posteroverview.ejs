@@ -360,7 +360,7 @@
                   <td><%= poster.meeting_name || "—" %></td>
                   <td><%= config.value(poster) %></td>
                   <td>
-                    <a class="view-poster-btn" href="<%= postersBase %>/event/poster/<%= encodeURIComponent(poster.poster_deck_id) %>?from_admin=true" target="_blank" rel="noopener noreferrer">View Poster</a>
+                    <a class="view-poster-btn" href="<%= postersBase %>/event/poster/<%= encodeURIComponent(poster.poster_deck_id) %>?from_admin=true<% if (typeof posterToken !== "undefined" && posterToken) { %>&token=<%= encodeURIComponent(posterToken) %><% } %>" target="_blank" rel="noopener noreferrer">View Poster</a>
                   </td>
                 </tr>
               <% }); %>

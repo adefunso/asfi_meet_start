@@ -52,7 +52,7 @@ fetch(`/mostRated`, {
             let posterTitle =''
             let posterOwner = ''
 
-            if(posterDetails.length > 0){
+            if(Array.isArray(posterDetails) && posterDetails.length > 0){
         
             posterTitle = posterDetails[0].poster_deck_title
             posterOwner = posterDetails[0].poster_deck_owner
@@ -75,9 +75,9 @@ fetch(`/mostRated`, {
                  })
                 
             } 
-        }else[ 
-            mostratedList.innerHTML = "No Rating Availabe"
-        ]
+        }else{
+            mostratedList.innerHTML = "No Rating Available"
+        }
         }else{
             alert(data.error)
         }
@@ -105,7 +105,7 @@ fetch(`/mostViewed`, {
             let posterTitle =''
             let posterOwner = ''
 
-            if(posterDetails.length > 0){
+            if(Array.isArray(posterDetails) && posterDetails.length > 0){
         
             posterTitle = posterDetails[0].poster_deck_title
             posterOwner = posterDetails[0].poster_deck_owner
@@ -121,9 +121,9 @@ fetch(`/mostViewed`, {
                 </td>
                  </tr>`
             } 
-        }else[ 
-            mostviewedList.innerHTML = "No Rating Availabe"
-        ]
+        }else{
+            mostviewedList.innerHTML = "No Views Available"
+        }
         }else{
             alert(data.error)
         }
@@ -151,7 +151,7 @@ fetch(`/mostLiked`, {
             let posterTitle =''
             let posterOwner = ''
 
-            if(posterDetails.length > 0){
+            if(Array.isArray(posterDetails) && posterDetails.length > 0){
         
             posterTitle = posterDetails[0].poster_deck_title
             posterOwner = posterDetails[0].poster_deck_owner
@@ -168,9 +168,9 @@ fetch(`/mostLiked`, {
                 </td>
                  </tr>`
             } 
-        }else[ 
-            mostlikedList.innerHTML = "No Likes Availabe"
-        ]
+        }else{
+            mostlikedList.innerHTML = "No Likes Available"
+        }
         }else{
             alert(data.error)
         }
@@ -196,7 +196,7 @@ fetch(`/mostDisliked`, {
             let posterTitle =''
             let posterOwner = ''
 
-            if(posterDetails.length > 0){
+            if(Array.isArray(posterDetails) && posterDetails.length > 0){
         
             posterTitle = posterDetails[0].poster_deck_title
             posterOwner = posterDetails[0].poster_deck_owner
@@ -213,9 +213,9 @@ fetch(`/mostDisliked`, {
                 </td>
                  </tr>`
             } 
-        }else[ 
-            mostdislikedList.innerHTML = "No Dislikes Availabe"
-        ]
+        }else{
+            mostdislikedList.innerHTML = "No Dislikes Available"
+        }
         }else{
             alert(data.error)
         }

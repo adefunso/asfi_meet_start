@@ -35,13 +35,31 @@ async function response() {
     })
 }
     const responseData = await response()
+    // expiresIn is not a cookie option, so the cookie used to die with the
+    // browser session; maxAge keeps the user signed in for COOKIE_EXPIRES days
+    const cookieExpiresDays = Number(process.env.COOKIE_EXPIRES) || 7
     const cookieOptions = {
-        expiresIn: new Date(Date.now() + process.env.COOKIE_EXPIRES * 24 * 60 * 60 * 1000),
+        maxAge: cookieExpiresDays * 24 * 60 * 60 * 1000,
+        expires: new Date(Date.now() + cookieExpiresDays * 24 * 60 * 60 * 1000),
         httpOnly: true
     } 
     if(responseData.success){
         res.cookie("posterUser", responseData.userToken, cookieOptions)
-        res.json({status: "success", success: "User Logged in",})
+        // The cookie is enough for this domain, so the token stays out of the
+        // URL and therefore out of the browser history and Referer headers
+        const safeRedirect = (value, fallback) => {
+            if (typeof value !== "string" || !value.trim()) return fallback;
+            const v = value.trim();
+            if (!v.startsWith("/") || v.startsWith("//")) return fallback;
+            if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return fallback;
+            return v;
+        };
+        const redirect = safeRedirect(req.body.redirect || req.query.redirect, "/dashboard");
+        res.json({
+            status: "success",
+            success: "User Logged in",
+            redirect: redirect
+        })
     }else{
         return res.json({status:"error", error:responseData.error})
     }

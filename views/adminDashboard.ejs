@@ -4,39 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ASFIMeet | Meeting Scheduler</title>
-    
+
     <!-- SEO Meta Tags -->
     <meta name="description" content="ASFIMeet is a secure and high-quality video conferencing platform from ASFI. Host meetings, collaborate, and connect with teams effortlessly.">
     <meta name="keywords" content="video conferencing, online meetings, virtual meetings, remote work, team collaboration">
     <meta name="author" content="Weperch Technologies Limited">
-    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
     <script src=" https://cdn.jsdelivr.net/npm/ti-icons@0.1.2/ie7/ie7.min.js "></script>
-<link href=" https://cdn.jsdelivr.net/npm/ti-icons@0.1.2/css/themify-icons.min.css " rel="stylesheet">
+    <link href=" https://cdn.jsdelivr.net/npm/ti-icons@0.1.2/css/themify-icons.min.css " rel="stylesheet">
+
     <!-- Open Graph (For Social Media Sharing) -->
     <meta property="og:title" content="ASFIMeet - Seamless Video Conferencing">
     <meta property="og:description" content="Host secure and high-quality video meetings with ASFIMeet. Collaborate with your team anytime, anywhere.">
     <meta property="og:image" content="https://res.cloudinary.com/diml8ljwa/image/upload/c_thumb,w_200,g_face/v1743261283/Screenshot_147_mjjyce.png">
     <meta property="og:url" content="https://asfischolar.net">
     <meta property="og:type" content="website">
-    
+
     <!-- Twitter Card (For Twitter Sharing) -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ASFIMeet - Seamless Video Conferencing">
     <meta name="twitter:description" content="Experience high-quality, secure video meetings with ASFIMeet. Connect, collaborate, and stay productive.">
     <meta name="twitter:image" content="https://res.cloudinary.com/diml8ljwa/image/upload/c_thumb,w_200,g_face/v1743261283/Screenshot_147_mjjyce.png">
-    
-    <!-- Favicon -->
+
     <link rel="icon" href="/assets/favicon_inverted.png" type="image/x-icon">
-    
-    <!-- Canonical URL -->
     <link rel="canonical" href="https://asfischolar.net">
 
     <link rel="stylesheet" href="/css/dashboard.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-
     <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
 
-    
 <style>
     .ql-toolbar.ql-snow{
         width:100%;
@@ -47,100 +42,387 @@
         height: 200px;
         max-height: 200px;
     }
-    .ti{
-        cursor: pointer;
+    .ti{ cursor: pointer; }
+
+    /* ---------------------------------------------------------------
+       THEME TOKENS — fall back to a dark palette matching the dashboard
+       cards so the poster strip uses the SAME colors as everything else.
+       --------------------------------------------------------------- */
+    .meeting-layout {
+        --card-bg:        var(--dashboard-card-bg,        #131313);
+        --card-bg-alt:    var(--dashboard-card-bg-alt,    #26263b);
+        --card-bg-hover:  var(--dashboard-card-bg-hover,  #2f2f48);
+        --card-border:    var(--dashboard-card-border,    #2f2f48);
+        --text-primary:   var(--dashboard-text-primary,   #ececf4);
+        --text-muted:     var(--dashboard-text-muted,     #a0a0b8);
+        --text-subtle:    var(--dashboard-text-subtle,    #7c7c94);
+        --accent:         var(--dashboard-accent,         #a855f7);
+        --accent-soft:    var(--dashboard-accent-soft,    #c084fc);
+        --danger:         var(--dashboard-danger,         #f87171);
+
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        width: 100%;
+        color: var(--text-primary);
     }
 
-    /* The .meeting-cards card styles live in /css/dashboard.css so the other
-       dashboards share them */
+    /* ---------------------------------------------------------------
+       ROW 1: create form (left) + meeting list (right)
+       --------------------------------------------------------------- */
+    .meeting-layout__row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        gap: 26px;
+        align-items: start;
+        width: 100%;
+    }
+
+    /* Normalize the two cards so neither is nudged down by default margins.
+       Using a higher-specificity selector + !important to beat dashboard.css
+       if it defines margin on these single-class containers. */
+    .meeting-layout .meeting-layout__row > .createMeetingForm,
+    .meeting-layout .meeting-layout__row > .meetingListContainer {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        align-self: start;
+        min-width: 0;
+        width: 92%;
+        max-width: none;
+    }
+
+    /* Kill the heading-margin-collapse that made the meeting list appear a
+       few pixels lower than the creation card. h3 default margin-top is 1em
+       while h1 is 0.67em — resetting both to 0 removes the visual offset. */
+    .meeting-layout .createMeetingForm > :first-child,
+    .meeting-layout .meetingListContainer > :first-child {
+        margin-top: 0 !important;
+    }
+
+    /* Keep the form in view while scrolling a long meeting list */
+    .meeting-layout .createMeetingForm {
+        position: sticky;
+        top: 20px;
+    }
+
+    /* Dark theme for the meeting list card itself, in case dashboard.css
+       only styles .createMeetingForm. Keeps colors identical. */
+    .meeting-layout .meetingListContainer {
+        background: var(--card-bg);
+        /* border: 1px solid var(--card-border); */
+        border-radius: 14px;
+        padding: 20px;
+        color: var(--text-primary);
+    }
+    .meeting-layout .meetingListContainer h3 {
+        color: var(--text-primary);
+    }
+
+    /* ---------------------------------------------------------------
+       ROW 2: live poster activity — full width, dark theme
+       --------------------------------------------------------------- */
+    .poster-presence {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 34px;
+        width: 95%;
+        max-width:100vw;
+        background: var(--card-bg);
+        /* border: 1px solid var(--card-border); */
+        /* border-left: 4px solid var(--accent); */
+        border-radius: 14px;
+        padding: 16px 20px;
+        margin: 0;
+        color: var(--text-primary);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .poster-presence__head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 170px;
+    }
+    .poster-presence__title {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+    .poster-presence__title i {
+        color: var(--accent-soft);
+        font-size: 18px;
+    }
+    .poster-presence__refresh {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border: 1px solid var(--card-border);
+        border-radius: 50%;
+        background: var(--card-bg-alt);
+        color: var(--accent-soft);
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .poster-presence__refresh:hover {
+        background: var(--card-bg-hover);
+        transform: rotate(35deg);
+    }
+    .poster-presence__stats {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+    }
+    .poster-presence__stat {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .poster-presence__value {
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.1;
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+    }
+    .poster-presence__label {
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+    }
+    .poster-presence__hint {
+        flex: 1 1 220px;
+        margin: 0;
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .poster-presence__hint.is-error {
+        color: var(--danger);
+    }
+    .poster-presence__note {
+        flex: 1 1 100%;
+        margin: -6px 0 0;
+        font-size: 11px;
+        color: var(--text-subtle);
+    }
+
+    /* Tablet: stack the two columns, drop sticky */
+    @media (max-width: 1024px) {
+        .meeting-layout__row {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 22px;
+        }
+        .meeting-layout .createMeetingForm {
+            position: static;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .poster-presence {
+            gap: 12px 20px;
+            padding: 14px 16px;
+        }
+        .poster-presence__stats {
+            gap: 24px;
+        }
+        .poster-presence__value {
+            font-size: 22px;
+        }
+    }
 </style>
 </head>
 <body>
 
     <%- include('partials/dashboardSidebar.ejs', { sidebarRole: "admin" }) %>
     <div class="container">
-        
-        <div class="createMeetingForm">
-            <h1>ASFIMeet Events</h1>
-            <input class="input" type="text" id="meetingName" placeholder="Enter meeting name">
-            <input class="input" type="datetime-local" id="meetingTime" placeholder="Enter meeting time">
 
-            <div class="radioContainer">
-                <div class="radio-group">
-                    <input class="input" type="radio" id="publicMeeting" name="isPrivate" value="no" checked>
-                    <label for="publicMeeting">Public</label>
+        <div class="meeting-layout">
+
+            <!-- ROW 1: create form + meeting list -->
+            <div class="meeting-layout__row">
+
+                <div class="createMeetingForm">
+                    <h1>ASFIMeet Events</h1>
+                    <input class="input" type="text" id="meetingName" placeholder="Enter meeting name">
+                    <input class="input" type="datetime-local" id="meetingTime" placeholder="Enter meeting time">
+
+                    <div class="radioContainer">
+                        <div class="radio-group">
+                            <input class="input" type="radio" id="publicMeeting" name="isPrivate" value="no" checked>
+                            <label for="publicMeeting">Public</label>
+                        </div>
+                        <div class="radio-group">
+                            <input class="input" type="radio" id="privateMeeting" name="isPrivate" value="yes">
+                            <label for="privateMeeting">Private</label>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 1px; width: 100%;">
+                        <input class="input" type="checkbox" id="preRegistration" name="preRegistration" value="yes" style="width: max-content; max-width: max-content;">
+                        <label for="preRegistration" title="Require Users to Register for this Event">Require Pre-registration</label>
+                        <i class="ti ti-ticket" title="Requires Registration" style="font-size: 18px; font-weight: 9000; color:orange;"></i>
+                    </div>
+
+                    <%- include("./modals/description-modal.ejs") %>
+
+                    <button class="button" onclick="addMeeting()">Create Meeting</button>
                 </div>
-                <div class="radio-group">
-                    <input class="input" type="radio" id="privateMeeting" name="isPrivate" value="yes">
-                    <label for="privateMeeting">Private</label>
-                </div>
-            </div>
 
-            <!-- <div class="radioContainer"> -->
-                <div style="display: flex; align-items: center; gap: 1px; width: 100%;">
-                    <input class="input" type="checkbox" id="preRegistration" name="preRegistration" value="yes" style="width: max-content; max-width: max-content;">
-                    <label for="preRegistration" title="Require Users to Register for this Event" >Require Pre-registration </label>
-                    <i class="ti ti-ticket" title="Requires Registration" style="font-size: 18px; font-weight: 9000; color:orange;"></i>
-                </div>
-<%- include("./modals/description-modal.ejs") %>
-         
-            <!-- </div> -->
-            
+                <div class="meetingListContainer meeting-cards">
+                    <h3>Upcoming Meetings</h3>
+                    <div id="messageContainer" style="color:rgb(8, 199, 135)"></div>
+                    <div class="meetings" id="meetingList">
 
-            <button class="button" onclick="addMeeting()">Create Meeting</button>
-        </div>
-     
-<div class="meetingListContainer meeting-cards">
-    <h3>Upcoming Meetings</h3>
-    <div id="messageContainer" style="color:rgb(8, 199, 135)"></div>
-    <div class="meetings" id="meetingList">
-           
-        <% if(publicMeetings && publicMeetings.length > 0) { %>
-            <% publicMeetings.forEach(function(meeting) { %>
-                <div class="meeting-item">
-                    <p>
-                        <strong><%= meeting.title %>
-                         
-                            <% if(meeting.privateMeeting === "yes"){ %>
+                        <% if(publicMeetings && publicMeetings.length > 0) { %>
+                            <% publicMeetings.forEach(function(meeting) { %>
+                                <div class="meeting-item">
+                                    <p>
+                                        <strong><%= meeting.title %>
 
-                                <i class="ti ti-lock" style="font-size: 18px; color: orangered; font-weight:bolder;" title="Private Meeting"></i>
-                                <% } %>
-                                <% if(meeting.preRegistration === "yes"){ %>
+                                            <% if(meeting.privateMeeting === "yes"){ %>
+                                                <i class="ti ti-lock" style="font-size: 18px; color: orangered; font-weight:bolder;" title="Private Meeting"></i>
+                                            <% } %>
+                                            <% if(meeting.preRegistration === "yes"){ %>
+                                                <i class="ti ti-ticket" title="Requires Registration" style="font-size: 18px; font-weight: 9000; color:orange;"></i>
+                                            <% } %>
 
- <i class="ti ti-ticket" title="Requires Registration" style="font-size: 18px; font-weight: 9000; color:orange;"></i>
-                               
-                                <% } %>
-                        
-                        </strong> 
-                        <span><%= new Date(meeting.time).toLocaleString() %></span> 
-                    </p>
-                    
-                    <div class="meetingsControlsContainer">
-                  
-                    <a href="/join/<%= meeting.channel %>?pre=true" target="_blank"><button class="button" >Start Meeting</button></a>
-                    <button class="button" onclick="copyLink(`https://asfischolar.net/join/<%= meeting.channel %>`)">Copy Link</button>
-                        <% if(meeting.posterShowcaseUrl){ %>
-                        <a class="button" href="<%= meeting.posterShowcaseUrl %>" target="_blank" rel="noopener noreferrer">View all posters (<%= meeting.posterCount %>)</a>
+                                        </strong>
+                                        <span><%= new Date(meeting.time).toLocaleString() %></span>
+                                    </p>
+
+                                    <div class="meetingsControlsContainer">
+
+                                        <a href="/join/<%= meeting.channel %>?pre=true" target="_blank"><button class="button">Start Meeting</button></a>
+                                        <button class="button" onclick="copyLink(`https://asfischolar.net/join/<%= meeting.channel %>`)">Copy Link</button>
+                                        <% if(meeting.posterShowcaseUrl){ %>
+                                        <a class="button" href="<%= meeting.posterShowcaseUrl %>" target="_blank" rel="noopener noreferrer">View all posters (<%= meeting.posterCount %>)</a>
+                                        <% } %>
+                                        <button class="button" onclick="addToCalendar('<%= meeting.title %>', '<%= new Date(meeting.time).toISOString() %>')">Add to Calender</button>
+                                        <% if(meeting.preRegistration === "yes"){ %>
+                                        <button class="button" onclick="window.location.href='/participants/<%= meeting.channel%>'">Participants & Guests</button>
+                                        <% } %>
+                                        <button onclick="deleteMeeting('<%= meeting.id %>')" class="deleteMeeting"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="rgb(201, 40, 40)"><path d="M5.755 20.283 4 8h16l-1.755 12.283A2 2 0 0 1 16.265 22h-8.53a2 2 0 0 1-1.98-1.717zM21 4h-5V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v1H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2z"/></svg></button>
+
+                                    </div>
+                                </div>
+                            <% }); %>
+                        <% } else { %>
+                            <p>No upcoming meetings.</p>
                         <% } %>
-                        <button class="button" onclick="addToCalendar('<%= meeting.title %>', '<%= new Date(meeting.time).toISOString() %>')">Add to Calender</button>
-                         <% if(meeting.preRegistration === "yes"){ %>
-                        <button class="button" onclick="window.location.href='/participants/<%= meeting.channel%>'">Participants & Guests</button>
-                        <% } %>
-                    <button  onclick="deleteMeeting('<%= meeting.id %>')" class="deleteMeeting"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="rgb(201, 40, 40)"><path d="M5.755 20.283 4 8h16l-1.755 12.283A2 2 0 0 1 16.265 22h-8.53a2 2 0 0 1-1.98-1.717zM21 4h-5V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v1H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2z"/></svg></button>
-
                     </div>
                 </div>
-            <% }); %>
-        <% } else { %>
-            <p>No upcoming meetings.</p>
-        <% } %>
+
+            </div>
+
+            <!-- ROW 2: live poster activity (dark theme, full width) -->
+            <section class="poster-presence" id="posterPresence" aria-live="polite">
+                <div class="poster-presence__head">
+                    <span class="poster-presence__title"><i class="ti ti-eye" aria-hidden="true"></i> Poster activity</span>
+                    <button class="poster-presence__refresh" type="button" id="posterPresenceRefresh" title="Refresh now" aria-label="Refresh poster activity">
+                        <i class="ti ti-reload" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="poster-presence__stats">
+                    <div class="poster-presence__stat">
+                        <span class="poster-presence__value" id="presenceLoggedIn">&ndash;</span>
+                        <span class="poster-presence__label">Logged in</span>
+                    </div>
+                    <div class="poster-presence__stat">
+                        <span class="poster-presence__value" id="presenceViewing">&ndash;</span>
+                        <span class="poster-presence__label">Viewing posters</span>
+                    </div>
+                </div>
+                <p class="poster-presence__hint" id="presenceHint">Loading poster activity&hellip;</p>
+                <p class="poster-presence__note">
+                    Counted live by the poster app process, so the numbers reset when it restarts
+                    and only cover the instance that served the request.
+                </p>
+            </section>
+
+        </div>
+
     </div>
-</div>
-        
-    </div>
-      <link rel="stylesheet" href="/assets/global/css/iziToast.min.css">
-  <script src="/assets/global/js/iziToast.min.js"></script>
-  <script src="/js/newMeeting.js"></script>
+
+    <link rel="stylesheet" href="/assets/global/css/iziToast.min.css">
+    <script src="/assets/global/js/iziToast.min.js"></script>
+    <script src="/js/newMeeting.js"></script>
+
+    <script>
+        // Polls the server-side proxy every 30s; the poster admin key never reaches
+        // the browser.
+        (function () {
+            var loggedInEl = document.getElementById("presenceLoggedIn");
+            var viewingEl = document.getElementById("presenceViewing");
+            var hintEl = document.getElementById("presenceHint");
+            var refreshBtn = document.getElementById("posterPresenceRefresh");
+
+            if (!loggedInEl || !viewingEl) return;
+
+            var timer = null;
+
+            function setHint(text, isError) {
+                hintEl.textContent = text;
+                hintEl.classList.toggle("is-error", Boolean(isError));
+            }
+
+            function loadPresence() {
+                return fetch("/admin/posters/presence", {
+                    headers: { Accept: "application/json" },
+                    credentials: "same-origin"
+                }).then(function (response) {
+                    return response.json().catch(function () { return {}; }).then(function (data) {
+                        if (!response.ok) {
+                            throw new Error(data.error || "Request failed with " + response.status);
+                        }
+                        return data;
+                    });
+                }).then(function (data) {
+                    loggedInEl.textContent = data.usersLoggedIn;
+                    viewingEl.textContent = data.usersViewingPosters;
+
+                    var minutes = Math.max(1, Math.round((Number(data.windowSeconds) || 300) / 60));
+                    var updated = data.updatedAt ? new Date(data.updatedAt).toLocaleTimeString() : null;
+
+                    setHint(
+                        "Live count from the last " + minutes + " minute" + (minutes === 1 ? "" : "s") +
+                        (updated ? ". Updated " + updated + "." : "."),
+                        false
+                    );
+                }).catch(function () {
+                    loggedInEl.textContent = "\u2013";
+                    viewingEl.textContent = "\u2013";
+                    setHint("Could not load poster activity right now.", true);
+                });
+            }
+
+            function startPolling() {
+                if (timer) clearInterval(timer);
+                timer = setInterval(loadPresence, 30000);
+            }
+
+            if (refreshBtn) {
+                refreshBtn.addEventListener("click", loadPresence);
+            }
+
+            document.addEventListener("visibilitychange", function () {
+                if (document.hidden) {
+                    if (timer) clearInterval(timer);
+                    timer = null;
+                } else {
+                    loadPresence();
+                    startPolling();
+                }
+            });
+
+            loadPresence();
+            startPolling();
+        })();
+    </script>
 
 
 </body>
